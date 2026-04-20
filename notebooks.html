@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Notebooks</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+            background: blanchedalmond;
+        }
+
+        .sidebar {
+            width: 200px;
+            height: 100vh;
+            background: #333;
+            color: white;
+            float: left;
+            padding: 20px;
+        }
+
+        .sidebar h3 {
+            text-align: center;
+        }
+
+        .sidebar p {
+            padding: 8px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .sidebar p:hover {
+            background: gray;
+        }
+
+        .content {
+            margin-left: 220px;
+            padding: 20px;
+        }
+
+        .title {
+            background: black;
+            color: white;
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 10px;
+        }
+
+        .card {
+            width: 200px;
+            background: white;
+            display: inline-block;
+            margin: 10px;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 2px 2px 5px gray;
+            text-align: center;
+        }
+
+        .card:hover {
+            background: lightgreen;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <h3>MENU</h3>
+        <p onclick="menuClick(1)">Dashboard</p>
+        <p onclick="menuClick(2)">Notebooks</p>
+        <p onclick="menuClick(3)">Profile</p>
+        <p onclick="menuClick(4)">Logout</p>
+    </div>
+
+    <div class="content">
+        <h1 class="title">NOTEBOOKS</h1>
+
+        <div id="cards"></div>
+    </div>
+
+    <script>
+        var subjects = ["Filipino", "English", "Math", "Science", "Social Studies", "Values Education"];
+
+        var output = "";
+
+        for (var i = 0; i < subjects.length; i++) {
+
+            if (subjects[i] == "Math") {
+                output += "<div class='card'><h3>" + subjects[i] + "</h3><p>F</p></div>";
+            } else {
+                output += "<div class='card'><h3>" + subjects[i] + "</h3><p>Grade 9 Subject</p></div>";
+            }
+        }
+
+        document.getElementById("cards").innerHTML = output;
+
+    </script>
+
+</body>
+</html>
